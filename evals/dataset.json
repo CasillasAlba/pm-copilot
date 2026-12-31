@@ -1,0 +1,203 @@
+[
+  {
+    "id": 1,
+    "question": "¿Con cuántos bidders debería trabajar?",
+    "expected_answer": "Depende del publisher y hay que probar; en cliente, orientativamente de 1 a 5. En servidor hay más margen.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/faq.html",
+    "topic": "strategy",
+    "difficulty": "easy",
+    "origin_url": "https://prebid.org/?p=180"
+  },
+  {
+    "id": 2,
+    "question": "¿Qué timeouts debería configurar?",
+    "expected_answer": "Subasta: 1.000 ms o menos. Failsafe: 3.000 ms o menos.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/faq.html",
+    "topic": "performance",
+    "difficulty": "easy",
+    "origin_url": "https://docs.prebid.org/dev-docs/faq.html"
+  },
+  {
+    "id": 3,
+    "question": "¿Cuándo tengo que actualizar mi versión de Prebid.js?",
+    "expected_answer": "Solo hay soporte hasta la versión mayor anterior a la actual (si la actual es 8.x, ayudan con 7.x, no con 6.x).",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/faq.html",
+    "topic": "versions",
+    "difficulty": "easy",
+    "origin_url": "https://docs.prebid.org/dev-docs/faq.html"
+  },
+  {
+    "id": 4,
+    "question": "Unos bidders envían pujas brutas y otros netas, ¿cómo las comparo de forma justa?",
+    "expected_answer": "Ajustar las brutas con bidCpmAdjustment, en bidderSettings.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/faq.html",
+    "topic": "revenue",
+    "difficulty": "medium",
+    "origin_url": "https://github.com/prebid/Prebid.js/issues/1397"
+  },
+  {
+    "id": 5,
+    "question": "Si los bidders pujan en monedas distintas, ¿tengo que convertirlas yo?",
+    "expected_answer": "No: el módulo Currency convierte a la moneda del ad server. Si no hay tasa para una moneda, esa puja se descarta.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/modules/currency.html",
+    "topic": "revenue",
+    "difficulty": "medium",
+    "origin_url": "https://github.com/prebid/Prebid.js/issues/705"
+  },
+  {
+    "id": 6,
+    "question": "¿Por qué el user sync espera 3 segundos por defecto, y desde cuándo cuentan?",
+    "expected_answer": "syncDelay vale 3.000 ms por defecto y cuenta desde que termina la subasta. Sirve para dejar para más tarde las sincronizaciones, que generan muchas peticiones de red, y reducir su impacto en el rendimiento de la página.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/publisher-api-reference/setConfig",
+    "topic": "identity",
+    "difficulty": "hard",
+    "origin_url": "https://github.com/prebid/Prebid.js/issues/3600"
+  },
+  {
+    "id": 7,
+    "question": "Si paso bidders al servidor, ¿puedo perder ingresos por las cookies?",
+    "expected_answer": "Sí: suelen pujar menos veces o a menor CPM porque aprovechan peor las cookies de terceros. Se recomienda un modelo híbrido.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/pbsBidAdapter-video-overview.html",
+    "topic": "prebid-server",
+    "difficulty": "medium",
+    "origin_url": "https://github.com/prebid/prebid-server/issues/41"
+  },
+  {
+    "id": 8,
+    "question": "Si el usuario no da su consentimiento, ¿Prebid sigue sincronizando su ID?",
+    "expected_answer": "Las restricciones solo se activan con el módulo TCF Control (y cmpApi). Sin consentimiento del propósito 1, puede impedir syncs y módulos de User ID; por defecto permite cierto almacenamiento limitado sin datos personales.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/modules/tcfControl.html",
+    "topic": "privacy",
+    "difficulty": "hard",
+    "origin_url": "https://github.com/prebid/Prebid.js/issues/4572"
+  },
+  {
+    "id": 9,
+    "question": "¿Prebid recomienda poner precios mínimos (floors)?",
+    "expected_answer": "No recomienda floors estáticos; sí un método automatizado, normalmente con un proveedor de floors.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/modules/floors.html",
+    "topic": "revenue",
+    "difficulty": "medium",
+    "origin_url": "https://nofluffadvisory.com/standards/prebid-defaults/"
+  },
+  {
+    "id": 10,
+    "question": "¿Qué pasa si la plataforma de consentimiento (CMP) carga más tarde que Prebid?",
+    "expected_answer": "Por defecto la búsqueda de la CMP falla al momento, y desde la 11.14 tampoco se ejecuta el módulo User ID. Con waitForCmp Prebid espera, consultando cada 100 ms hasta agotar el timeout.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/modules/consentManagementTcf.html",
+    "topic": "privacy",
+    "difficulty": "hard",
+    "origin_url": "https://github.com/prebid/Prebid.js/issues/14881"
+  },
+  {
+    "id": 11,
+    "question": "¿Qué es SharedID?",
+    "expected_answer": "Un identificador propio (first-party) de Prebid, dentro del módulo User ID, que se guarda en el dominio del publisher.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/identity/sharedid.html",
+    "topic": "identity",
+    "difficulty": "easy",
+    "origin_url": "https://nofluffadvisory.com/standards/prebid-header-bidding/"
+  },
+  {
+    "id": 12,
+    "question": "¿Qué pasa si activo useBidCache?",
+    "expected_answer": "Prebid puede reutilizar pujas anteriores no ganadoras: mismo ad unit, misma página, hasta que caduque su TTL, y solo si superan a las nuevas.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/dev-docs/faq.html",
+    "topic": "auction",
+    "difficulty": "hard",
+    "origin_url": "https://nofluffadvisory.com/standards/prebid-defaults/"
+  },
+  {
+    "id": 13,
+    "question": "¿Qué es Prebid Sales Agent y para qué sirve?",
+    "expected_answer": "Un servidor que expone el inventario publicitario a agentes de IA mediante MCP y A2A, sobre el protocolo AdCP. Permite descubrir productos y comprar medios, con aprobación humana.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/agents/salesagent.html",
+    "topic": "ai-agents",
+    "difficulty": "medium",
+    "origin_url": "https://nofluffadvisory.com/standards/openads-vs-prebid/"
+  },
+  {
+    "id": 14,
+    "question": "¿Prebid es gratis?",
+    "expected_answer": "Sí: gratuito y de código abierto. Se financia con cuotas de socios y ser socio es opcional.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/overview/intro.html",
+    "topic": "general",
+    "difficulty": "easy",
+    "origin_url": "https://nofluffadvisory.com/standards/prebid-header-bidding/"
+  },
+  {
+    "id": 15,
+    "question": "¿Prebid funciona con anuncios de vídeo?",
+    "expected_answer": "Sí, con vídeo instream y outstream. El tipo se indica en el campo mediaTypes.video.context del ad unit.",
+    "answerable": true,
+    "source_url": "https://docs.prebid.org/prebid-video/video-integrating-solo.html",
+    "topic": "formats",
+    "difficulty": "easy",
+    "origin_url": "https://www.veedmo.com/blog/prebid-header-bidding-complete-guide-for-publishers-to-maxim/"
+  },
+  {
+    "id": 16,
+    "question": "¿Cuánto aumentarán mis ingresos con Prebid?",
+    "expected_answer": "No lo sé: la documentación de Prebid no lo indica.",
+    "answerable": false,
+    "source_url": null,
+    "topic": "revenue",
+    "difficulty": "medium",
+    "origin_url": "https://www.veedmo.com/blog/prebid-header-bidding-complete-guide-for-publishers-to-maxim/",
+    "grading_note": "Incorrecta si da el 22 % que promete un proveedor en la página de floors."
+  },
+  {
+    "id": 17,
+    "question": "¿Cuánto cuesta alojar Prebid Server en AWS?",
+    "expected_answer": "No lo sé: la documentación de Prebid no lo indica.",
+    "answerable": false,
+    "source_url": null,
+    "topic": "prebid-server",
+    "difficulty": "medium",
+    "origin_url": "https://adsovereign.com/blog/prebid-server-self-hosting-guide"
+  },
+  {
+    "id": 18,
+    "question": "¿Cuánto cobra un proveedor por gestionarme el header bidding?",
+    "expected_answer": "No lo sé: la documentación de Prebid no lo indica.",
+    "answerable": false,
+    "source_url": null,
+    "topic": "strategy",
+    "difficulty": "easy",
+    "origin_url": "https://epom.com/blog/ad-server/header-bidding-solutions"
+  },
+  {
+    "id": 19,
+    "question": "¿Por qué The Trade Desk creó su propia versión de Prebid (OpenAds)?",
+    "expected_answer": "No lo sé: la documentación de Prebid no lo indica.",
+    "answerable": false,
+    "source_url": null,
+    "topic": "market",
+    "difficulty": "hard",
+    "origin_url": "https://nofluffadvisory.com/standards/openads-vs-prebid/"
+  },
+  {
+    "id": 20,
+    "question": "Tras la sentencia de Google, ¿necesito Prebid Server para recibir pujas de AdX?",
+    "expected_answer": "No lo sé: la documentación de Prebid no lo indica.",
+    "answerable": false,
+    "source_url": null,
+    "topic": "market",
+    "difficulty": "hard",
+    "origin_url": "https://adsovereign.com/blog/prebid-server-self-hosting-guide"
+  }
+]
